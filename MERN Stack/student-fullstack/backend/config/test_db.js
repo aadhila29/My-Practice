@@ -1,4 +1,5 @@
-import pool from "./config/db.js";
+import pool from "./db.js";
+
 
 try {
     const result=await pool.query("SELECT * FROM project_students");
@@ -9,7 +10,8 @@ try {
 
 }
 catch (error) {
-    console.log("error.message");
+    console.error(error.message);
+    process.exitCode = 1;
 
 }
 

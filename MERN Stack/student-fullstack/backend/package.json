@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "scripts": {
+    "start": "node config/server.js",
+    "test:db": "node config/test_db.js"
+  }
+}
