@@ -15,13 +15,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 app.use(express.static("public"));
 
-// Temporary student data for EJS pages
-let students = [
-    { id: 1, name: "John", age: 20, course: "ME" },
-    { id: 2, name: "Alice", age: 20, course: "SE" },
-    { id: 3, name: "Risu", age: 20, course: "IT" }
-];
-
 // Custom middleware
 const requestlogger = (req, res, next) => {
     console.log("Request Method:", req.method);
@@ -40,7 +33,7 @@ app.get("/", (req, res) => {
     res.send("Welcome to Student API");
 });
 
-// Welcome EJS route
+// Welcome page
 app.get("/welcome", (req, res) => {
     res.render("welcome", {
         name: "John",
@@ -49,7 +42,7 @@ app.get("/welcome", (req, res) => {
     });
 });
 
-// Student info EJS route
+// Student info page
 app.get("/student-info", (req, res) => {
     res.render("student-info", {
         name: "John",
@@ -59,26 +52,24 @@ app.get("/student-info", (req, res) => {
     });
 });
 
-// About page EJS
+// About page
 app.get("/about", (req, res) => {
     res.render("about", {
         title: "About Us"
     });
 });
 
-// Registration form page
+// Registration page
 app.get("/register", (req, res) => {
     res.render("register", {
         title: "Student Registration Form"
     });
 });
 
-// Handle registration form submission
+// Registration form submission
 app.post("/register", (req, res) => {
-
     const { name, age, course } = req.body;
 
-    // Server-side validation
     const parsedAge = Number(age);
 
     if (
@@ -90,19 +81,7 @@ app.post("/register", (req, res) => {
         return res.status(400).send("Invalid input data");
     }
 
-    // Create new student
-    const newstudent = {
-        id: Math.max(0, ...students.map(s => s.id)) + 1,
-        name: name.trim(),
-        age: parsedAge,
-        course: course
-    };
-
-    // Add student to array
-    students.push(newstudent);
-
-    // Redirect to student page
-    res.redirect("/student-page");
+    res.send("Registration successful");
 });
 
 // Contact page
@@ -114,7 +93,6 @@ app.get("/contact", (req, res) => {
 
 // Contact form submission
 app.post("/contact", (req, res) => {
-
     const { name, email, message } = req.body;
 
     if (
@@ -125,21 +103,15 @@ app.post("/contact", (req, res) => {
         return res.status(400).send("Please enter all details");
     }
 
-    res.send(`
-        <h1>Thank You!</h1>
-        <p>Your message has been received.</p>
-        <a href="/contact">Go Back</a>
-    `);
+    res.send("Thank you! Your message has been received.");
 });
 
-// Student page EJS
+// Student EJS page
 app.get("/student-page", (req, res) => {
-
     res.render("student", {
-        students: students,
+        students: [],
         title: "Student List"
     });
-
 });
 
 // Start server
