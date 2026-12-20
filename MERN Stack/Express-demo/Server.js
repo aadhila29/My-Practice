@@ -2,8 +2,10 @@
 import express from "express";
 import morgan from "morgan";
 import studentRoutes from "./Routes/student Routes.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
+app.use(errorHandler);
 
 // EJS Configuration
 app.set("view engine", "ejs");
@@ -58,6 +60,13 @@ app.get("/about", (req, res) => {
         title: "About Us"
     });
 });
+
+app.use(req,res)=>{
+    res.status(404).json({
+        message:"API endpoint not found"
+    })
+}
+
 
 // Registration page
 app.get("/register", (req, res) => {
