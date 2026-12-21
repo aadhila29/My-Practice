@@ -20,35 +20,39 @@
 //     res.status(200).json(student);
 // };
 
-const errorHandler = (error,req,res,next)=> {
+
+const errorHandler = (error, req, res, next) => {
     console.error(error);
-    
-    if(res.headerSent) {
+
+    if (res.headersSent) {
         return next(error);
     }
 
+    // Invalid JSON request
+    if (error.type === "entity.parse.failed") {
+        return res.status(400).json({
+            message: "Invalid data format!"
+        });
+    }
 
-    //invalid json request
-    if(error.type==="entity.parse.failed") {
-        res.status(400).json({ message: "Invalid data format!" });
-    
-        //unique constraint violation
-    } if (error.code === 23505) {
-        res.status(409).json({ message: "Duplicate value found!" });
-    } 
+    // Unique constraint violation
+    if (error.code === "23505") {
+        return res.status(409).json({
+            message: "Duplicate value found!"
+        });
+    }
 
+    // Foreign key violation
+    if (error.code === "23503") {
+        return res.status(400).json({
+            message: "Invalid related record"
+        });
+    }
 
-
-//foriegn key violation
-if (error.code==="23503") {
-    return res.status(400).json({
-        message:"Invalid related record"
+    // Unexpected server error
+    return res.status(500).json({
+        message: "Internal server error"
     });
-}
-//Unexpected server error
-res.status(500).json({
-    message:"Internal server error"
-});
-    };
-    export default errorHandler;
+};
 
+export default errorHandler;
