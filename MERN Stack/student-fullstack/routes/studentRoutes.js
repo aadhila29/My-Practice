@@ -1,6 +1,7 @@
 
 import express from "express";
 import pool from "../db.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const router = express.Router();
 
@@ -67,6 +68,31 @@ router.put("/:id", async (req, res) => {
         });
     } catch (error) {
         res.status(500).json({ message: error.message });
+    }
+});
+
+// ADD student
+router.post("/", async (req, res) => {
+    try {
+        const { student_name, age, email, course_id } = req.body;
+
+        const result = await pool.query(
+            `INSERT INTO project_students
+             (student_name, age, email, course_id)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [student_name, age, email, course_id]
+        );
+
+        res.status(201).json({
+            message: "Student added successfully",
+            student: result.rows[0]
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 

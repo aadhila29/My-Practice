@@ -1,8 +1,10 @@
 
 import express from "express";
+
 import morgan from "morgan";
 import studentRoutes from "./Routes/student Routes.js";
 import errorHandler from "./middleware/errorHandler.js";
+
 
 const app = express();
 
