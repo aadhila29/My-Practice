@@ -63,4 +63,9 @@
 
 //react router
 
-import {Routes,Route,Link} from "react_router"
+import {Routes,Route,Link} from "react-router";
+
+function Home (){
+    return <h1>Home</h1>;
+}
+
