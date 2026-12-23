@@ -1,17 +1,33 @@
-function App() {
-    const students = [
-        { id: 1, name: "Raja" },
-        { id: 2, name: "Priya" },
-        { id: 3, name: "Arun" },
-        { id: 4, name: "Arunaya" }
-    ];
+import { Routes, Route, Link } from "react-router";
 
+function Home() {
+    return <h1>Home</h1>;
+}
+
+function Student() {
+    return <h1>Student</h1>;
+}
+
+function About() {
+    return <h1>About</h1>;
+}
+
+function App() {
     return (
         <>
-            <h1>Student List</h1>
-            {students.map((student) => (
-                <p key={student.id}>{student.name}</p>
-            ))}
+            <nav>
+                <Link to="/">Home</Link>
+                {" | "}
+                <Link to="/student">Student</Link>
+                {" | "}
+                <Link to="/about">About</Link>
+            </nav>
+
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/student" element={<Student />} />
+                <Route path="/about" element={<About />} />
+            </Routes>
         </>
     );
 }
