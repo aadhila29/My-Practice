@@ -1,21 +1,66 @@
-import Navbar from "./components/studentCard.jsx";
+// import Navbar from "./components/studentCard.jsx";
 
-function App() {
-    return (
-        <>
-        <studentCard
-        name="Raja"
-        age={22}
-        course="SE"
-        />
+// function App() {
+//     return (
+//         <>
+//         <studentCard
+//         name="Raja"
+//         age={22}
+//         course="SE"
+//         />
         
-        <studentCard
-        name="Priya"
-        age={20}
-        course="CS"
-        />
-        </>
-);
-}
-export default App;
+//         <studentCard
+//         name="Priya"
+//         age={20}
+//         course="CS"
+//         />
+//         </>
+// );
+// }
+// export default App;
         
+// import  {useState} from "react";
+
+// function App () {
+//     const [isLoggedIn,setIsLoggedIn] = useState(false);
+
+//     return (
+//         <>
+//             {
+//                 isLoggedIn ? (
+//                     <h1>Welcome to Dashboard</h1>
+//                 ) :
+//                 (<h1>Please log in</h1>)
+//             }
+
+//             <button onClick={()=> setIsLoggedIn (v=>!v)}>
+//                 {isLoggedIn ? "Log Out" : "Log In"}
+//             </button>
+//         </>
+//     );
+// }
+// export default App;
+
+//list rendering
+
+// function App(){
+//     const students=[
+//         {id:1,name:"Raja"},
+//         {id:2,name:"Priya"},
+//         {id:3,name:"Arun"},
+//          {id:4,name:"Arunaya"},
+
+//     ];
+
+//     return(
+//         <>
+//         <h1>Student List</h1>
+//         {students.map(student =>(<p key={student.id}>{student.name}</p>))}
+//         </>
+//     );
+// }
+// export default App;
+
+//react router
+
+import {Routes,Route,Link} from "react_router"

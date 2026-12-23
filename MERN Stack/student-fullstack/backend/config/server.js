@@ -10,7 +10,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/students", async (req, res) => {
     try {
-        const [rows] = await pool.query("SELECT * FROM project_students");
+        const { rows } = await pool.query("SELECT * FROM project_students");
         res.status(200).json(rows);
         
     } catch (error) {
