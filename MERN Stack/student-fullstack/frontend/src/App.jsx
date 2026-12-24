@@ -1,4 +1,5 @@
-import { Routes, Route, Link } from "react-router";
+/*import { Routes, Route, Link } from "react-router";
+
 
 function Home() {
     return <h1>Home</h1>;
@@ -33,3 +34,17 @@ function App() {
 }
 
 export default App;
+*/
+
+
+// mini project
+/*import Students from "./pages/student.jsx";
+
+function App(){
+    return(
+        <Students />
+    );
+}
+export default App;
+*/
+
