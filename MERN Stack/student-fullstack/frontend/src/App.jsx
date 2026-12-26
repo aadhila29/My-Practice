@@ -1,4 +1,8 @@
-/*import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link } from "react-router";
+import Students from "./pages/student.jsx";
+
+const API_URL=import.meta.env.VITE_API_URL;
+
 
 
 function Home() {
@@ -34,17 +38,17 @@ function App() {
 }
 
 export default App;
-*/
+
 
 
 // mini project
-/*import Students from "./pages/student.jsx";
+// import Students from "./pages/student.jsx";
 
-function App(){
-    return(
-        <Students />
-    );
-}
-export default App;
-*/
+// function App(){
+//     return(
+//         <Students />
+//     );
+// }
+// export default App;
+
 
