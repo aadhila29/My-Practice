@@ -13,9 +13,12 @@ function Student() {
     return <h1>Student</h1>;
 }
 
+
+
 function About() {
     return <h1>About</h1>;
 }
+
 
 function App() {
     return (
@@ -27,10 +30,10 @@ function App() {
                 {" | "}
                 <Link to="/about">About</Link>
             </nav>
-
+            <p>Backend API:{API_URL}</p>
             <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/student" element={<Student />} />
+                <Route path="/student" element={<Students />} />
                 <Route path="/about" element={<About />} />
             </Routes>
         </>

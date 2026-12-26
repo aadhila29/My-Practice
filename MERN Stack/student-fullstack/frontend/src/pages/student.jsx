@@ -1,4 +1,5 @@
-/*import { useState} from "react";
+import { useState } from "react";
+import apiRequest from "../services/api.js";
 
 function Students() {
     const [students, setStudents] = useState([
@@ -9,6 +10,19 @@ function Students() {
 
 const[name,setName]=useState("");
 const[age,setAge]=useState("");
+
+async function getStudents(){
+    try{
+       const data = await apiRequest("/students");
+       console.log(data);
+    }
+
+    catch(error){
+        console.log(error.message);
+    }
+}
+
+//ADD STUDENTS
 
 function addStudent(event){
     event.preventDefault();
@@ -49,6 +63,8 @@ return(
         <h1>
             Student Managment System
         </h1>
+
+        <button onClick={getStudents}></button>
 
         <form onSubmit={addStudent}>
             <input
@@ -103,7 +119,6 @@ return(
 }
 
 export default Students;
-*/
 
 
 
