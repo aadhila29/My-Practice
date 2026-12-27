@@ -9,8 +9,9 @@ const app = express();
 app.use(express.json());
 app.use(errorHandler);
 
-app.use("/api/students", studentRoutes);
-app.use("/api/courses", courseRoutes);
+app.use("/api/students",studentRoutes);
+app.use("/api/courses",courseRoutes);
+app.use("/api/auth",authRoutes);
 
 app.get("/", (req, res) => {
     res.send("Students Management API");
