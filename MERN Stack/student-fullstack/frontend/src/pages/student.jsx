@@ -1,26 +1,41 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import apiRequest from "../services/api.js";
 
-function Students() {
-    const [students, setStudents] = useState([
-        {id:1,name:"Raja",age:22},
-        {id:2,name:"Priya",age:20},
-        {id:3,name:"Arun",age:23}
-    ]);
 
+function Students() {
+    const [students, setStudents] = useState([]);
+//exsisting state
 const[name,setName]=useState("");
 const[age,setAge]=useState("");
 
-async function getStudents(){
-    try{
-       const data = await apiRequest("/students");
-       console.log(data);
-    }
 
-    catch(error){
-        console.log(error.message);
+ async function getStudents(){
+    try{
+        const data=awaitRequest("/students");
+        const formatedStudent=data.map(student=>({
+            id:student.student_id,
+            name:student.student_name,
+            age:student.age
+        }));
+
+
+        setStudents(formatedStudent);
+        console.log(formatedStudent);
+
     }
-}
+    
+
+     catch(error){
+        console.log(error.message);
+     }
+ }
+
+
+    useEffect(()=>{getStudents();},
+[]);
+
+
+
 
 //ADD STUDENTS
 
