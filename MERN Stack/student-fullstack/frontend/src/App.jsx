@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link, useNavigate } from "react-router";
 import Students from "./pages/student.jsx";
 
 const API_URL=import.meta.env.VITE_API_URL;
@@ -18,6 +18,28 @@ const API_URL=import.meta.env.VITE_API_URL;
 // function About() {
 //     return <h1>About</h1>;
 // }
+
+
+//LOGOUT FUNCTION
+
+function Logout(){
+    const navigate=useNavigate();
+
+    function handleLogout({
+        {
+            localStorage.removeItem("token");
+            alert("Logout Successfully");
+            navigate("/Login");
+        }}
+    )
+}
+
+
+
+
+
+
+
 
 
 // function App() {
@@ -45,8 +67,6 @@ const API_URL=import.meta.env.VITE_API_URL;
 
 
 //mini project
- import Students from "./pages/student.jsx";
-
  function App(){
      return(
          <Students />

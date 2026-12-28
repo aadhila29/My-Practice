@@ -63,7 +63,9 @@
 
 //react router
 
-import {Routes,Route,Link} from "react-router";
+import {Routes,Route,Link,useNavigate} from "react-router";
+import Students from "./pages/student.jsx";
+
 
 function Home (){
     return <h1>Home</h1>;
