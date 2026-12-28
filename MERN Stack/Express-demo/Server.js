@@ -21,6 +21,7 @@ app.use(express.static("public"));
 
 // Custom middleware
 const requestlogger = (req, res, next) => {
+    console.log(error.message);
     console.log("Request Method:", req.method);
     console.log("Request URL:", req.url);
     console.log("Request Time:", new Date().toLocaleString());

@@ -41,16 +41,42 @@ router.post("/login",async(req,res)=>{
             });
         }
 
-         res.status(200).json({
-                message:"Login Succsesfull",
-                user:{
-                    user_id:user.user_id,
-                    email:user.email
-                }
-            });
+    //      res.status(200).json({
+    //             message:"Login Succsesfull",
+    //             user:{
+    //                 user_id:user.user_id,
+    //                 email:user.email
+    //             }
+    //         });
 
 
-    }
+    // }
+
+
+
+    //create jwt token
+    const token=jwt.sign(
+        {
+          user_id:user.user_id,
+          email:user.email
+        },
+        process.env.JWT_SECRET,{
+            expriesIn:"1h"
+        }
+    );
+
+    //send token to frontend
+
+    res.status(200).json({
+         message:"Login Successfull"{
+            {
+
+            }
+         
+});
+           
+
+
 
 
     catch (error){
