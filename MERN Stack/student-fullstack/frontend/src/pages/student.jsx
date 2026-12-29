@@ -39,7 +39,7 @@ const[age,setAge]=useState("");
 
 //ADD STUDENTS
 
-function addStudent(event){
+/*function addStudent(event){
     event.preventDefault();
 
 
@@ -138,12 +138,6 @@ return(
         )}
 </tbody>
 
-
-
-
-
-
-
             </table>
 
         </form>
@@ -154,7 +148,30 @@ return(
 }
 
 export default Students;
+*/
 
+async function addStudent(event){
+    event.eventDefault();
+    const parseAge=Number(age);
+    const parseCourseId=Number(courseId);
+
+    if(
+        !name.trim()||
+        !email.trim()||
+        !Number.isInteger(parseAge)
+        parseAge < 16 ||
+        parseAge >30 ||
+        !Number.isFinite(parseCourseId) ||
+        parseCourseId)<=0
+
+(
+    )}
+
+   { alert("Please enter valid student details");
+    return;
+   }
+
+}
 
 
 
